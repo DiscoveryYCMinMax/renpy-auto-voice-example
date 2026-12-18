@@ -1,8 +1,10 @@
-# Ren'Py automatic voice example
+# Ren'Py voice acting example with `config.auto_voice`
 
-Four lines of dialogue, four WAV files and one setting. Advance through a shopkeeper's lines in a fresh Ren'Py project to hear each recording play by its dialogue ID.
+Add voice acting to a fresh Ren'Py project with four recorded lines and one setting. Ren'Py's automatic voice feature plays the WAV that matches each dialogue ID.
 
 **[Hear the four lines in your browser](https://cuekiln.ifora.space/renpy-auto-voice/)** · [Download the example ZIP](https://cuekiln.ifora.space/CueKiln-RenPy.zip)
+
+**Starting with one long voiceover recording?** [Recreate `shop_01.wav` from take 09](https://cuekiln.ifora.space/try/#shop-09). In desktop Chrome, listen to the selected take, choose **Keep & export** and confirm. CueKiln's free trial includes three clips in the ZIP. All four finished WAVs are in this repository.
 
 ## Run it in a new project
 
@@ -20,12 +22,16 @@ define config.auto_voice = "voice/{id}.wav"
 
 When Ren'Py encounters `merchant "Looking to buy something?" id shop_01`, it looks for `game/voice/shop_01.wav`. The explicit ID keeps the filename stable even if you edit that line.
 
-| Identifier | Dialogue | Recording |
-| --- | --- | --- |
-| `shop_01` | Looking to buy something? | [shop_01.wav](game/voice/shop_01.wav) |
-| `shop_02` | How can I help you? | [shop_02.wav](game/voice/shop_02.wav) |
-| `shop_03` | Let's trade. | [shop_03.wav](game/voice/shop_03.wav) |
-| `shop_04` | Take a look around. | [shop_04.wav](game/voice/shop_04.wav) |
+The actor read each line five times. Of the four takes we kept, the second line comes first in the recording. Numbering those cuts in order would swap the first two lines in the game.
+
+| Dialogue | Take | Seconds in the recording | File named by ID |
+| --- | ---: | ---: | --- |
+| Looking to buy something? | 09 | 17.960–19.621 | [shop_01.wav](game/voice/shop_01.wav) |
+| How can I help you? | 06 | 11.990–13.420 | [shop_02.wav](game/voice/shop_02.wav) |
+| Let's trade. | 11 | 23.690–24.940 | [shop_03.wav](game/voice/shop_03.wav) |
+| Take a look around. | 16 | 34.877–36.133 | [shop_04.wav](game/voice/shop_04.wav) |
+
+To try another reading, [compare all 20 takes](https://cuekiln.ifora.space/try/#retakes). Keep the same filename when you replace a performance. The script stays unchanged.
 
 ## A line is silent
 
@@ -34,10 +40,6 @@ When Ren'Py encounters `merchant "Looking to buy something?" id shop_01`, it loo
 - **After a rewrite** — Generated IDs can change. Export the table again, then [check missing and outdated voice files](https://cuekiln.ifora.space/renpy-voice-checker/) locally in your browser.
 
 The four IDs, six table columns and WAV paths were checked with Ren'Py 8.6.2. See [Ren'Py's automatic voice documentation](https://www.renpy.org/doc/html/voice.html).
-
-## Have one long recording?
-
-The original session has five takes of each line. [Pick a take in CueKiln](https://cuekiln.ifora.space/try/#retakes) to see how a single recording becomes named clips. The free trial exports three ready clips. All four finished WAVs are already in this repository.
 
 ## Credits and reuse
 
