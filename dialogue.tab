@@ -1,0 +1,5 @@
+Identifier	Character	Dialogue	Filename	Line Number	Ren'Py Script
+shop_01	merchant	Looking to buy something?	game/script.rpy	7	merchant "[what]" id shop_01
+shop_02	merchant	How can I help you?	game/script.rpy	8	merchant "[what]" id shop_02
+shop_03	merchant	Let's trade.	game/script.rpy	9	merchant "[what]" id shop_03
+shop_04	merchant	Take a look around.	game/script.rpy	10	merchant "[what]" id shop_04

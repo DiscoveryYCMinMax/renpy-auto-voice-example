@@ -1,0 +1,10 @@
+Female merchant voices by Holly Daniel, commissioned for Flare.
+Submitted to OpenGameArt by Clint Bellanger.
+Source https://opengameart.org/content/female-merchant-voices
+Creative Commons Attribution 3.0 Unported (CC BY 3.0)
+https://creativecommons.org/licenses/by/3.0/
+
+These four 16-bit WAV files are selected excerpts of merchant_female.wav.
+CueKiln reordered the dialogue, adjusted punctuation and assigned line IDs.
+Preserve the attribution, source and license, and indicate further edits.
+No endorsement is implied.

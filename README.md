@@ -1,2 +1,48 @@
-# renpy-auto-voice-example
-Ren'Py automatic voice example with four recorded lines, explicit dialogue IDs, named WAV files and a matching dialogue.tab export.
+# Ren'Py automatic voice example
+
+Four lines of dialogue, four WAV files and one setting. Advance through a shopkeeper's lines in a fresh Ren'Py project to hear each recording play by its dialogue ID.
+
+**[Hear the four lines in your browser](https://cuekiln.ifora.space/renpy-auto-voice/)** · [Download the example ZIP](https://cuekiln.ifora.space/CueKiln-RenPy.zip)
+
+## Run it in a new project
+
+1. Create an empty project with the Ren'Py launcher. Keep your existing game untouched.
+2. In the new project, replace the generated `game/script.rpy` with [the example script](game/script.rpy). Copy [the voice folder](game/voice) into `game/` alongside it. Keep the other generated files in place.
+3. Launch the project and choose **Start**. The first line should sound like “Looking to buy something?”
+
+The example runs locally. You only need Ren'Py. The included [dialogue.tab](dialogue.tab) is a reference export for checking names and preparing recording sessions.
+
+## How the filenames work
+
+```renpy
+define config.auto_voice = "voice/{id}.wav"
+```
+
+When Ren'Py encounters `merchant "Looking to buy something?" id shop_01`, it looks for `game/voice/shop_01.wav`. The explicit ID keeps the filename stable even if you edit that line.
+
+| Identifier | Dialogue | Recording |
+| --- | --- | --- |
+| `shop_01` | Looking to buy something? | [shop_01.wav](game/voice/shop_01.wav) |
+| `shop_02` | How can I help you? | [shop_02.wav](game/voice/shop_02.wav) |
+| `shop_03` | Let's trade. | [shop_03.wav](game/voice/shop_03.wav) |
+| `shop_04` | Take a look around. | [shop_04.wav](game/voice/shop_04.wav) |
+
+## A line is silent
+
+- **Every line** — Check the voice volume in Preferences. Confirm the folder is `game/voice/` and the extension matches the setting.
+- **One line** — Use **Extract Dialogue** in the launcher. Match the **Identifier** column to the exact filename, including case. **Filename** is the source script path. Watch for hidden double extensions such as `.wav.wav`.
+- **After a rewrite** — Generated IDs can change. Export the table again, then [check missing and outdated voice files](https://cuekiln.ifora.space/renpy-voice-checker/) locally in your browser.
+
+The four IDs, six table columns and WAV paths were checked with Ren'Py 8.6.2. See [Ren'Py's automatic voice documentation](https://www.renpy.org/doc/html/voice.html).
+
+## Have one long recording?
+
+The original session has five takes of each line. [Pick a take in CueKiln](https://cuekiln.ifora.space/try/#retakes) to see how a single recording becomes named clips. The free trial exports three ready clips. All four finished WAVs are already in this repository.
+
+## Credits and reuse
+
+[Female merchant voices](https://opengameart.org/content/female-merchant-voices) by **Holly Daniel**, commissioned for Flare and submitted by Clint Bellanger. Audio and adapted dialogue are under [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). We selected and cut takes, reordered lines, added IDs and adjusted punctuation. Keep [Credits.txt](Credits.txt) with the material and include attribution and any additional changes when sharing it.
+
+You may use and adapt the example script in personal and commercial projects. Ren'Py is distributed separately. This example is independent of the Ren'Py project.
+
+[CueKiln](https://cuekiln.ifora.space/) by ifora
