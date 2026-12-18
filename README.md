@@ -2,7 +2,7 @@
 
 Add voice acting to a fresh Ren'Py project with four recorded lines and one setting. Ren'Py's automatic voice feature plays the WAV that matches each dialogue ID.
 
-**[Hear the four lines in your browser](https://cuekiln.ifora.space/renpy-auto-voice/)** · [Download the example ZIP](https://cuekiln.ifora.space/CueKiln-RenPy.zip)
+**[Hear the four lines in your browser](https://cuekiln.ifora.space/renpy-auto-voice/)** · [Download CueKiln-RenPy.zip](https://cuekiln.ifora.space/CueKiln-RenPy.zip)
 
 **Starting with one long voiceover recording?** [Recreate `shop_01.wav` from take 09](https://cuekiln.ifora.space/try/#shop-09). In desktop Chrome, listen to the selected take, choose **Keep & export** and confirm. CueKiln's free trial includes three clips in the ZIP. All four finished WAVs are in this repository.
 
@@ -33,11 +33,27 @@ The actor read each line five times. Of the four takes we kept, the second line 
 
 To try another reading, [compare all 20 takes](https://cuekiln.ifora.space/try/#retakes). Keep the same filename when you replace a performance. The script stays unchanged.
 
+## Which voice lines need recording again?
+
+Try a rewrite in the new project. Keep this repository’s [original dialogue.tab](dialogue.tab) for comparison. Change just the second line in `game/script.rpy` to
+
+```renpy
+    merchant "What can I show you?" id shop_02
+```
+
+Start the scene. The text has changed, but you’ll still hear “How can I help you?” All four voice files have the expected names.
+
+1. Choose **Extract Dialogue → Tab-delimited Spreadsheet** in the launcher to get the revised `dialogue.tab`.
+2. In the [voice checker](https://cuekiln.ifora.space/renpy-voice-checker/#vr-revisions), select the revised sheet and all four WAVs. Set **Expected filename** to `{id}.wav`. All four match.
+3. Select the original sheet as **Earlier dialogue.tab**. Only `shop_02` needs review. **Recording CSV · 1 line** saves the new words and ID for the actor.
+
+Undo the edit to restore the example. For a real pickup, replace `shop_02.wav` with the new reading.
+
 ## A line is silent
 
 - **Every line** — Check the voice volume in Preferences. Confirm the folder is `game/voice/` and the extension matches the setting.
 - **One line** — Use **Extract Dialogue** in the launcher. Match the **Identifier** column to the exact filename, including case. **Filename** is the source script path. Watch for hidden double extensions such as `.wav.wav`.
-- **After a rewrite** — Generated IDs can change. Export the table again, then [check missing and outdated voice files](https://cuekiln.ifora.space/renpy-voice-checker/) locally in your browser.
+- **After a rewrite** — A generated ID can change when you edit the text. Compare the old and new **Identifier** columns before renaming any audio.
 
 The four IDs, six table columns and WAV paths were checked with Ren'Py 8.6.2. See [Ren'Py's automatic voice documentation](https://www.renpy.org/doc/html/voice.html).
 
