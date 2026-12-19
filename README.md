@@ -49,6 +49,22 @@ Start the scene. The text has changed, but you’ll still hear “How can I help
 
 Undo the edit to restore the example. For a real pickup, replace `shop_02.wav` with the new reading.
 
+## Why is a repeated line silent the second time?
+
+Identical words can have two dialogue IDs. In a fresh copy of the example, replace just the last dialogue statement with this line.
+
+```renpy
+    merchant "Looking to buy something?" id shop_return
+```
+
+Start the scene. The first greeting uses `shop_01.wav`. The last line now needs `shop_return.wav`, so the old `shop_04.wav` cannot fill that slot.
+
+1. Use **Extract Dialogue** again. Search for the greeting and compare the two **Identifier** cells. In the [two-line browser example](https://cuekiln.ifora.space/renpy-voice-checker/#same-line), choose **All lines** to see both rows. That example calls the first ID `shop_first`.
+2. In `game/voice/`, **copy** `shop_01.wav` to `shop_return.wav`. Keep the original. Relaunch to hear the greeting twice.
+3. Restore `game/script.rpy` and remove the extra copy to return to the four original lines.
+
+For your game, listen in context. A character may need a different delivery the second time.
+
 ## A line is silent
 
 - **Every line** — Check the voice volume in Preferences. Confirm the folder is `game/voice/` and the extension matches the setting.
