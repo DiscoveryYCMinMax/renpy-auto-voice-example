@@ -33,6 +33,17 @@ The actor read each line five times. Of the four takes we kept, the second line 
 
 To try another reading, [compare all 20 takes](https://cuekiln.ifora.space/try/#retakes). Keep the same filename when you replace a performance. The script stays unchanged.
 
+## All four files exist. Why does the wrong line play?
+
+Try this in an empty folder outside the game. Leave the originals in place.
+
+1. Copy all four WAVs from [game/voice](game/voice) to the empty folder.
+2. In that folder, rename `shop_01.wav` to `temp.wav`, then `shop_02.wav` to `shop_01.wav`, then `temp.wav` to `shop_02.wav`.
+3. Compare all four names with [dialogue.tab](dialogue.tab). Every ID has a file.
+4. Play the new `shop_01.wav`. It says “How can I help you?” where the script expects “Looking to buy something?”
+
+Both versions passed the Ren'Py 8.6.2 script check and produced identical dialogue sheets. The engine opened the reversed recordings for the first two IDs. You can [hear the swap in your browser](https://cuekiln.ifora.space/renpy-auto-voice/#wrong-line) or compare the four copies with the sheet using **Check my WAVs**. Confirm by ear before changing a game.
+
 ## Which voice lines need recording again?
 
 Try a rewrite in the new project. Keep this repository’s [original dialogue.tab](dialogue.tab) for comparison. Change just the second line in `game/script.rpy` to
